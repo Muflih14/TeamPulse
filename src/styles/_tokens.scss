@@ -1,0 +1,19 @@
+// Design tokens — single source for color/surface CSS variables.
+// Prefer these vars (or Tailwind theme aliases) over hard-coded colors.
+
+:root {
+  --canvas: #f3f1ec;
+  --surface: #fffcf7;
+  --surface-muted: #ebe7df;
+  --sidebar: #1f3a34;
+  --ink: #1c2421;
+  --ink-muted: #5b6661;
+  --line: #d7d1c6;
+  --accent: #0f766e;
+  --accent-strong: #0b5f59;
+  --danger: #b42318;
+
+  // Bridge to Next/Tailwind defaults used elsewhere in the app
+  --background: var(--canvas);
+  --foreground: var(--ink);
+}
