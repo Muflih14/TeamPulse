@@ -46,13 +46,9 @@ export function OverviewScreen() {
   return (
     <section>
       <div className="mb-8">
-        <p className="text-sm font-medium uppercase tracking-[0.18em] text-[var(--accent)]">
-          Operations
-        </p>
-        <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl tracking-tight text-[var(--ink)]">
-          Staff overview
-        </h1>
-        <p className="mt-2 max-w-2xl text-[var(--ink-muted)]">
+        <p className="label">Operations</p>
+        <h1 className="headline mt-2">Staff overview</h1>
+        <p className="subtitle mt-2 max-w-2xl">
           Manage people, offices, shifts, and daily work tracking from one place.
           Shared repositories and UI primitives keep later refactors low-friction.
         </p>
@@ -62,12 +58,10 @@ export function OverviewScreen() {
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="rounded-xl border border-[var(--line)] bg-white px-4 py-5"
+            className="rounded-xl border border-line bg-white px-4 py-5"
           >
-            <p className="text-sm text-[var(--ink-muted)]">{stat.label}</p>
-            <p className="mt-1 font-[family-name:var(--font-display)] text-3xl text-[var(--ink)]">
-              {loading ? "…" : stat.value}
-            </p>
+            <p className="body-muted">{stat.label}</p>
+            <p className="stat mt-1">{loading ? "…" : stat.value}</p>
           </div>
         ))}
       </div>
@@ -77,12 +71,10 @@ export function OverviewScreen() {
           <Link
             key={link.href}
             href={link.href}
-            className="rounded-xl border border-[var(--line)] bg-white px-5 py-5 transition hover:border-[var(--accent)] hover:shadow-sm"
+            className="card-link"
           >
-            <h2 className="font-[family-name:var(--font-display)] text-xl text-[var(--ink)]">
-              {link.title}
-            </h2>
-            <p className="mt-1 text-sm text-[var(--ink-muted)]">{link.blurb}</p>
+            <h2 className="title-sm">{link.title}</h2>
+            <p className="body-muted mt-1">{link.blurb}</p>
           </Link>
         ))}
       </div>

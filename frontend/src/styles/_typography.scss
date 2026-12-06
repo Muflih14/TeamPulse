@@ -1,6 +1,7 @@
 // Semantic typography scale.
 // Use these class names project-wide instead of repeating font/size/weight utilities:
-//   label | label-muted | field-label | title-large | title | title-sm |
+//   label | label-muted | field-label |
+//   headline | title-large | title | title-sm | stat |
 //   subtitle | body | body-sm | body-muted | caption | brand | brand-sub
 
 $font-display: var(--font-display), "Times New Roman", Times, serif;
@@ -32,6 +33,16 @@ $typography: (
     line-height: 1.4,
     color: var(--ink-muted),
   ),
+  // Hero / overview primary heading (was text-4xl + display font)
+  "headline": (
+    font-family: $font-display,
+    font-size: 2.25rem,
+    font-weight: 600,
+    line-height: 1.15,
+    letter-spacing: -0.025em,
+    color: var(--ink),
+  ),
+  // Page titles (CRUD screens)
   "title-large": (
     font-family: $font-display,
     font-size: 1.875rem,
@@ -56,6 +67,16 @@ $typography: (
     letter-spacing: -0.01em,
     color: var(--ink),
   ),
+  // Large numeric / display figures
+  "stat": (
+    font-family: $font-display,
+    font-size: 1.875rem,
+    font-weight: 600,
+    line-height: 1.2,
+    letter-spacing: -0.02em,
+    color: var(--ink),
+  ),
+
   "subtitle": (
     font-family: $font-body,
     font-size: 1.125rem,

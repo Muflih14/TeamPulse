@@ -1,0 +1,18 @@
+// Shared surface / layout patterns.
+// Prefer these over repeating border/radius/padding utility stacks.
+
+.card-link {
+  display: block;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 1.25rem;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+
+  &:hover {
+    border-color: var(--accent);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
+  }
+}
