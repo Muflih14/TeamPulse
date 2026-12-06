@@ -39,7 +39,7 @@ function mountResource(
   router.delete(`${path}/:id`, item.remove);
 }
 
-export function createApiRouter() {
+export function createApiRouter(): Router {
   const router = Router();
 
   mountResource(

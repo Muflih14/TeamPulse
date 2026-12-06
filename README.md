@@ -13,20 +13,20 @@ staff-dashboard/
 Install dependencies from the repo root:
 
 ```bash
-npm install
+pnpm install
 ```
 
 Run both apps together:
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 Or run them separately:
 
 ```bash
-npm run dev:backend
-npm run dev:frontend
+pnpm dev:backend
+pnpm dev:frontend
 ```
 
 Open [http://localhost:3000](http://localhost:3000). The frontend proxies `/api/*` to the backend at `http://localhost:4000`.
@@ -35,10 +35,12 @@ Open [http://localhost:3000](http://localhost:3000). The frontend proxies `/api/
 
 | Script | Description |
 | --- | --- |
-| `npm run dev` | Start backend + frontend |
-| `npm run build` | Build both packages |
-| `npm run start` | Run production builds |
-| `npm run lint` | Lint the frontend |
+| `pnpm dev` | Start backend + frontend |
+| `pnpm build` | Build both packages |
+| `pnpm start` | Run production builds |
+| `pnpm lint` | Lint the frontend |
+| `pnpm lint:fix` | Auto-fix lint issues |
+| `pnpm test` | Run frontend unit tests |
 
 ## Data
 

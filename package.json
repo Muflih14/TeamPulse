@@ -2,20 +2,25 @@
   "name": "staff-dashboard",
   "version": "0.1.0",
   "private": true,
-  "workspaces": [
-    "frontend",
-    "backend"
-  ],
+  "packageManager": "pnpm@10.26.1",
   "scripts": {
-    "dev": "concurrently -n backend,frontend -c blue,green \"npm run dev -w @staff-dashboard/backend\" \"npm run dev -w @staff-dashboard/frontend\"",
-    "dev:frontend": "npm run dev -w @staff-dashboard/frontend",
-    "dev:backend": "npm run dev -w @staff-dashboard/backend",
-    "build": "npm run build -w @staff-dashboard/backend && npm run build -w @staff-dashboard/frontend",
-    "start": "concurrently -n backend,frontend -c blue,green \"npm run start -w @staff-dashboard/backend\" \"npm run start -w @staff-dashboard/frontend\"",
-    "lint": "npm run lint -w @staff-dashboard/frontend",
-    "typecheck": "npm run typecheck -w @staff-dashboard/backend"
+    "dev": "concurrently -n backend,frontend -c blue,green \"pnpm --filter @staff-dashboard/backend dev\" \"pnpm --filter @staff-dashboard/frontend dev\"",
+    "dev:frontend": "pnpm --filter @staff-dashboard/frontend dev",
+    "dev:backend": "pnpm --filter @staff-dashboard/backend dev",
+    "build": "pnpm --filter @staff-dashboard/backend build && pnpm --filter @staff-dashboard/frontend build",
+    "start": "concurrently -n backend,frontend -c blue,green \"pnpm --filter @staff-dashboard/backend start\" \"pnpm --filter @staff-dashboard/frontend start\"",
+    "lint": "pnpm --filter @staff-dashboard/frontend lint",
+    "lint:fix": "pnpm --filter @staff-dashboard/frontend lint:fix",
+    "test": "pnpm --filter @staff-dashboard/frontend test",
+    "typecheck": "pnpm --filter @staff-dashboard/backend typecheck"
   },
   "devDependencies": {
     "concurrently": "^9.2.1"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@parcel/watcher",
+      "esbuild"
+    ]
   }
 }

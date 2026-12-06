@@ -36,34 +36,48 @@ export function useResource<T extends BaseEntity>(path: string) {
   useEffect(() => {
     const controller = new AbortController();
     const requestId = ++requestIdRef.current;
+    let cancelled = false;
 
-    setLoading(true);
-    setError(null);
-
-    void (async () => {
+    async function load() {
+      setLoading(true);
+      setError(null);
       try {
         const data = await apiClient.list<T>(path, controller.signal);
-        if (requestId !== requestIdRef.current) return;
+        if (cancelled || requestId !== requestIdRef.current) return;
         setItems(data);
       } catch (err) {
-        if (requestId !== requestIdRef.current || controller.signal.aborted) {
+        if (
+          cancelled ||
+          requestId !== requestIdRef.current ||
+          controller.signal.aborted
+        ) {
           return;
         }
         setError(err instanceof Error ? err.message : "Failed to load");
       } finally {
-        if (requestId === requestIdRef.current) {
+        if (!cancelled && requestId === requestIdRef.current) {
           setLoading(false);
         }
       }
-    })();
+    }
+
+    // Defer so setState is not synchronous inside the effect body
+    // (react-hooks/set-state-in-effect).
+    const frame = requestAnimationFrame(() => {
+      void load();
+    });
 
     return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
       // Invalidate in-flight work AND clear loading if this was the active request.
       // Activity hide runs this cleanup while preserving state — without this,
       // loading stays true forever when the route is shown again.
       if (requestId === requestIdRef.current) {
         requestIdRef.current += 1;
-        setLoading(false);
+        requestAnimationFrame(() => {
+          setLoading(false);
+        });
       }
       controller.abort();
     };
