@@ -1,3 +1,3 @@
-export { FormModalActions } from "@/components/crud/FormModalActions";
-export { ResourcePage } from "@/components/crud/ResourcePage";
-export { RowActions } from "@/components/crud/RowActions";
+export { FormModalActions } from "@/components/crud/form-actions";
+export { ResourcePage } from "@/components/crud/page";
+export { RowActions } from "@/components/crud/row-actions";

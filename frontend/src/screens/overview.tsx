@@ -50,7 +50,7 @@ export function OverviewScreen() {
           Operations
         </p>
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl tracking-tight text-[var(--ink)]">
-          StaffDesk overview
+          Staff overview
         </h1>
         <p className="mt-2 max-w-2xl text-[var(--ink-muted)]">
           Manage people, offices, shifts, and daily work tracking from one place.
