@@ -1,10 +1,10 @@
 "use client";
 
-import { FormModalActions, ResourcePage, RowActions } from "@/components/crud";
-import { DataTable, Input, Modal, type Column } from "@/components/ui";
-import { API_PATHS } from "@/constants";
-import { useCrudForm, useResource } from "@/hooks";
-import type { Office } from "@/types";
+import {FormModalActions, ResourcePage, RowActions} from "@/components/crud";
+import {DataTable, Input, Modal, type Column} from "@/components/ui";
+import {API_PATHS} from "@/constants";
+import {useCrudForm, useResource} from "@/hooks";
+import type {Office} from "@/types";
 
 type OfficeForm = {
   name: string;
@@ -27,11 +27,11 @@ export function OfficesScreen() {
   const formState = useCrudForm<Office, OfficeForm>(emptyForm);
 
   const columns: Column<Office>[] = [
-    { key: "name", header: "Name", render: (row) => row.name },
-    { key: "code", header: "Code", render: (row) => row.code },
-    { key: "city", header: "City", render: (row) => row.city },
-    { key: "capacity", header: "Capacity", render: (row) => row.capacity },
-    { key: "address", header: "Address", render: (row) => row.address },
+    {key: "name", header: "Name", render: (row) => row.name},
+    {key: "code", header: "Code", render: (row) => row.code},
+    {key: "city", header: "City", render: (row) => row.city},
+    {key: "capacity", header: "Capacity", render: (row) => row.capacity},
+    {key: "address", header: "Address", render: (row) => row.address},
     {
       key: "actions",
       header: "Actions",
@@ -101,7 +101,7 @@ export function OfficesScreen() {
             required
             value={formState.form.name}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, name: e.target.value }))
+              formState.setForm((f) => ({...f, name: e.target.value}))
             }
           />
           <Input
@@ -109,7 +109,7 @@ export function OfficesScreen() {
             required
             value={formState.form.code}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, code: e.target.value }))
+              formState.setForm((f) => ({...f, code: e.target.value}))
             }
           />
           <Input
@@ -117,7 +117,7 @@ export function OfficesScreen() {
             required
             value={formState.form.city}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, city: e.target.value }))
+              formState.setForm((f) => ({...f, city: e.target.value}))
             }
           />
           <Input
@@ -127,7 +127,7 @@ export function OfficesScreen() {
             required
             value={formState.form.capacity}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, capacity: e.target.value }))
+              formState.setForm((f) => ({...f, capacity: e.target.value}))
             }
           />
           <div className="sm:col-span-2">
@@ -136,7 +136,7 @@ export function OfficesScreen() {
               required
               value={formState.form.address}
               onChange={(e) =>
-                formState.setForm((f) => ({ ...f, address: e.target.value }))
+                formState.setForm((f) => ({...f, address: e.target.value}))
               }
             />
           </div>

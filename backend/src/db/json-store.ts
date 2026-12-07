@@ -8,10 +8,43 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.resolve(__dirname, "../../data");
 const DATA_FILE = path.join(DATA_DIR, "store.json");
 
+type LegacyTimestamps = {
+  createdAt?: string;
+  updatedAt?: string;
+  created_at?: string;
+  updated_at?: string;
+};
+
+/** Normalize legacy camelCase timestamps to snake_case wire format. */
+function normalizeEntityTimestamps<T extends object>(item: T): T {
+  const record = item as T & LegacyTimestamps;
+  const created_at = record.created_at ?? record.createdAt;
+  const updated_at = record.updated_at ?? record.updatedAt;
+  const { createdAt: _c, updatedAt: _u, ...rest } = record;
+  return {
+    ...rest,
+    ...(created_at !== undefined ? { created_at } : {}),
+    ...(updated_at !== undefined ? { updated_at } : {}),
+  } as T;
+}
+
+function normalizeStore(data: AppData): AppData {
+  return {
+    staff: data.staff.map(normalizeEntityTimestamps),
+    offices: data.offices.map(normalizeEntityTimestamps),
+    shifts: data.shifts.map(normalizeEntityTimestamps),
+    shiftAssignments: data.shiftAssignments.map(normalizeEntityTimestamps),
+    workDurations: data.workDurations.map(normalizeEntityTimestamps),
+    staffOfficeAssignments: data.staffOfficeAssignments.map(
+      normalizeEntityTimestamps,
+    ),
+  };
+}
+
 async function ensureStore(): Promise<AppData> {
   try {
     const raw = await fs.readFile(DATA_FILE, "utf8");
-    return JSON.parse(raw) as AppData;
+    return normalizeStore(JSON.parse(raw) as AppData);
   } catch {
     await fs.mkdir(DATA_DIR, { recursive: true });
     await fs.writeFile(DATA_FILE, JSON.stringify(seedData, null, 2), "utf8");

@@ -1,17 +1,17 @@
-import { Suspense, type ReactNode } from "react";
-import { SidebarNav } from "@/components/layout/SidebarNav";
+import {Suspense, type ReactNode} from "react";
+import {SidebarNav} from "@/components/layout/SidebarNav";
 
 function NavFallback() {
   return (
     <div className="space-y-2 px-3 pb-4">
-      {Array.from({ length: 7 }).map((_, index) => (
+      {Array.from({length: 7}).map((_, index) => (
         <div key={index} className="h-9 animate-pulse rounded-md bg-white/10" />
       ))}
     </div>
   );
 }
 
-export function AppShell({ children }: { children: ReactNode }) {
+export function AppShell({children}: { children: ReactNode }) {
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[240px_1fr]">
       <aside className="border-b border-line bg-sidebar lg:border-b-0 lg:border-r">

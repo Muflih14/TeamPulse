@@ -4,8 +4,8 @@ export type EntityId = string;
 
 export interface BaseEntity {
   id: EntityId;
-  createdAt: string;
-  updatedAt: string;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface Staff extends BaseEntity {
@@ -76,7 +76,7 @@ export interface AppData {
 
 export type CreateInput<T extends BaseEntity> = Omit<
   T,
-  "id" | "createdAt" | "updatedAt"
+  "id" | "created_at" | "updated_at"
 >;
 
 export type UpdateInput<T extends BaseEntity> = Partial<CreateInput<T>>;

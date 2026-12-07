@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, type SyntheticEvent } from "react";
+import {useCallback, useState, type SyntheticEvent} from "react";
 
 interface ResourceActions {
   create: (body: unknown) => Promise<unknown>;
@@ -21,7 +21,7 @@ export function useCrudForm<TEntity extends { id: string }, TForm>(
   const openCreate = useCallback(
     (preset?: Partial<TForm>) => {
       setEditing(null);
-      setForm({ ...emptyForm, ...preset });
+      setForm({...emptyForm, ...preset});
       setOpen(true);
     },
     [emptyForm],

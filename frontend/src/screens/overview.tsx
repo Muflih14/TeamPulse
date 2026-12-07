@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { API_PATHS, OVERVIEW_LINKS } from "@/constants";
-import { useResource } from "@/hooks";
+import {API_PATHS, OVERVIEW_LINKS} from "@/constants";
+import {useResource} from "@/hooks";
 import type {
   Office,
   Shift,
@@ -25,9 +25,9 @@ export function OverviewScreen() {
   );
 
   const stats = [
-    { label: "Staff", value: staff.items.length },
-    { label: "Offices", value: offices.items.length },
-    { label: "Shifts", value: shifts.items.length },
+    {label: "Staff", value: staff.items.length},
+    {label: "Offices", value: offices.items.length},
+    {label: "Shifts", value: shifts.items.length},
     {
       label: "Assignments",
       value:

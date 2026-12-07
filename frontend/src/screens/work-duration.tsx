@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
-import { FormModalActions, ResourcePage, RowActions } from "@/components/crud";
+import {useMemo} from "react";
+import {FormModalActions, ResourcePage, RowActions} from "@/components/crud";
 import {
   DataTable,
   Input,
@@ -10,10 +10,10 @@ import {
   Textarea,
   type Column,
 } from "@/components/ui";
-import { API_PATHS } from "@/constants";
-import { useCrudForm, useResource } from "@/hooks";
-import type { Staff, WorkDuration } from "@/types";
-import { createLookup, staffFullName, todayIsoDate } from "@/utils";
+import {API_PATHS} from "@/constants";
+import {useCrudForm, useResource} from "@/hooks";
+import type {Staff, WorkDuration} from "@/types";
+import {createLookup, staffFullName, todayIsoDate} from "@/utils";
 
 type FormState = {
   staffId: string;
@@ -46,13 +46,13 @@ export function WorkDurationsScreen() {
       header: "Staff",
       render: (row) => staffName(row.staffId),
     },
-    { key: "date", header: "Date", render: (row) => row.date },
+    {key: "date", header: "Date", render: (row) => row.date},
     {
       key: "hours",
       header: "Hours",
       render: (row) => `${row.hoursWorked}h`,
     },
-    { key: "notes", header: "Notes", render: (row) => row.notes || "—" },
+    {key: "notes", header: "Notes", render: (row) => row.notes || "—"},
     {
       key: "actions",
       header: "Actions",
@@ -130,7 +130,7 @@ export function WorkDurationsScreen() {
             required
             value={formState.form.staffId}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, staffId: e.target.value }))
+              formState.setForm((f) => ({...f, staffId: e.target.value}))
             }
             options={staff.items.map((s) => ({
               value: s.id,
@@ -143,7 +143,7 @@ export function WorkDurationsScreen() {
             required
             value={formState.form.date}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, date: e.target.value }))
+              formState.setForm((f) => ({...f, date: e.target.value}))
             }
           />
           <Input
@@ -154,14 +154,14 @@ export function WorkDurationsScreen() {
             required
             value={formState.form.hoursWorked}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, hoursWorked: e.target.value }))
+              formState.setForm((f) => ({...f, hoursWorked: e.target.value}))
             }
           />
           <Textarea
             label="Notes"
             value={formState.form.notes}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, notes: e.target.value }))
+              formState.setForm((f) => ({...f, notes: e.target.value}))
             }
           />
         </form>

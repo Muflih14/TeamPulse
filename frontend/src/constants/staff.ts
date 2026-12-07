@@ -1,5 +1,5 @@
-import type { StaffStatus } from "@/types";
-import { titleCaseStatus } from "@/utils/format";
+import type {StaffStatus} from "@/types";
+import {titleCaseStatus} from "@/utils/format";
 
 export const STAFF_STATUSES: StaffStatus[] = ["active", "inactive", "onLeave"];
 

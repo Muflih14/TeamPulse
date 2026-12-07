@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { apiClient } from "@/store";
-import type { BaseEntity } from "@/types";
+import {useCallback, useEffect, useRef, useState} from "react";
+import {apiClient} from "@/store";
+import type {BaseEntity} from "@/types";
 
 /**
  * Shared CRUD client state. Screens pass only the API path and stay thin.
@@ -141,5 +141,5 @@ export function useResource<T extends BaseEntity>(path: string) {
     [path],
   );
 
-  return { items, loading, error, saving, refresh, create, update, remove };
+  return {items, loading, error, saving, refresh, create, update, remove};
 }

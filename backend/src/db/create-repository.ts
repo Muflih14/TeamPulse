@@ -40,8 +40,8 @@ export function createRepository<K extends CollectionName>(
       const entity = {
         ...input,
         id: randomUUID(),
-        createdAt: now,
-        updatedAt: now,
+        created_at: now,
+        updated_at: now,
       } as T;
 
       const items = await this.list();
@@ -59,8 +59,8 @@ export function createRepository<K extends CollectionName>(
         ...current,
         ...input,
         id: current.id,
-        createdAt: current.createdAt,
-        updatedAt: new Date().toISOString(),
+        created_at: current.created_at,
+        updated_at: new Date().toISOString(),
       };
 
       const index = items.findIndex((item) => item.id === id);

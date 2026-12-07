@@ -1,13 +1,13 @@
-import { render, screen } from "@testing-library/react";
-import { OfficesScreen } from "@/screens/offices";
-import { mockCrudForm, mockResource } from "@/test-utils/mock-hooks";
+import {render, screen} from "@testing-library/react";
+import {OfficesScreen} from "@/screens/offices";
+import {mockCrudForm, mockResource} from "@/test-utils/mock-hooks";
 
 jest.mock("@/hooks", () => ({
   useResource: jest.fn(),
   useCrudForm: jest.fn(),
 }));
 
-import { useCrudForm, useResource } from "@/hooks";
+import {useCrudForm, useResource} from "@/hooks";
 
 const useResourceMock = useResource as jest.Mock;
 const useCrudFormMock = useCrudForm as jest.Mock;
@@ -22,7 +22,7 @@ describe("OfficesScreen", () => {
     render(<OfficesScreen />);
 
     expect(
-      screen.getByRole("heading", { name: "Offices" }),
+      screen.getByRole("heading", {name: "Offices"}),
     ).toBeInTheDocument();
     expect(
       screen.getByText(

@@ -1,13 +1,13 @@
-import type { NavItem } from "@/types";
+import type {NavItem} from "@/types";
 
 export const NAV_ITEMS: NavItem[] = [
-  { href: "/", label: "Overview" },
-  { href: "/staff", label: "Staff" },
-  { href: "/offices", label: "Offices" },
-  { href: "/shifts", label: "Shifts" },
-  { href: "/shift-assignments", label: "Shift assignments" },
-  { href: "/work-durations", label: "Work duration" },
-  { href: "/office-assignments", label: "Office assignments" },
+  {href: "/", label: "Overview"},
+  {href: "/staff", label: "Staff"},
+  {href: "/offices", label: "Offices"},
+  {href: "/shifts", label: "Shifts"},
+  {href: "/shift-assignments", label: "Shift assignments"},
+  {href: "/work-durations", label: "Work duration"},
+  {href: "/office-assignments", label: "Office assignments"},
 ];
 
 /** Overview cards — titles/hrefs stay aligned with NAV_ITEMS. */

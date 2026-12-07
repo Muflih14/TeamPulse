@@ -1,10 +1,10 @@
 "use client";
 
-import { FormModalActions, ResourcePage, RowActions } from "@/components/crud";
-import { DataTable, Input, Modal, Textarea, type Column } from "@/components/ui";
-import { API_PATHS } from "@/constants";
-import { useCrudForm, useResource } from "@/hooks";
-import type { Shift } from "@/types";
+import {FormModalActions, ResourcePage, RowActions} from "@/components/crud";
+import {DataTable, Input, Modal, Textarea, type Column} from "@/components/ui";
+import {API_PATHS} from "@/constants";
+import {useCrudForm, useResource} from "@/hooks";
+import type {Shift} from "@/types";
 
 type ShiftForm = {
   name: string;
@@ -25,7 +25,7 @@ export function ShiftsScreen() {
   const formState = useCrudForm<Shift, ShiftForm>(emptyForm);
 
   const columns: Column<Shift>[] = [
-    { key: "name", header: "Name", render: (row) => row.name },
+    {key: "name", header: "Name", render: (row) => row.name},
     {
       key: "window",
       header: "Window",
@@ -98,7 +98,7 @@ export function ShiftsScreen() {
               required
               value={formState.form.name}
               onChange={(e) =>
-                formState.setForm((f) => ({ ...f, name: e.target.value }))
+                formState.setForm((f) => ({...f, name: e.target.value}))
               }
             />
           </div>
@@ -108,7 +108,7 @@ export function ShiftsScreen() {
             required
             value={formState.form.startTime}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, startTime: e.target.value }))
+              formState.setForm((f) => ({...f, startTime: e.target.value}))
             }
           />
           <Input
@@ -117,7 +117,7 @@ export function ShiftsScreen() {
             required
             value={formState.form.endTime}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, endTime: e.target.value }))
+              formState.setForm((f) => ({...f, endTime: e.target.value}))
             }
           />
           <div className="sm:col-span-2">

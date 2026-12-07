@@ -1,12 +1,12 @@
 "use client";
 
-import { useMemo } from "react";
-import { FormModalActions, ResourcePage, RowActions } from "@/components/crud";
-import { DataTable, Input, Modal, Select, type Column } from "@/components/ui";
-import { API_PATHS } from "@/constants";
-import { useCrudForm, useResource } from "@/hooks";
-import type { Office, Staff, StaffOfficeAssignment } from "@/types";
-import { createLookup, staffFullName, todayIsoDate } from "@/utils";
+import {useMemo} from "react";
+import {FormModalActions, ResourcePage, RowActions} from "@/components/crud";
+import {DataTable, Input, Modal, Select, type Column} from "@/components/ui";
+import {API_PATHS} from "@/constants";
+import {useCrudForm, useResource} from "@/hooks";
+import type {Office, Staff, StaffOfficeAssignment} from "@/types";
+import {createLookup, staffFullName, todayIsoDate} from "@/utils";
 
 type FormState = {
   staffId: string;
@@ -56,7 +56,7 @@ export function OfficeAssignmentsScreen() {
       header: "Office",
       render: (row) => labels.office(row.officeId),
     },
-    { key: "start", header: "Start", render: (row) => row.startDate },
+    {key: "start", header: "Start", render: (row) => row.startDate},
     {
       key: "end",
       header: "End",
@@ -78,7 +78,7 @@ export function OfficeAssignmentsScreen() {
               officeId: row.officeId,
               startDate: row.startDate,
               endDate: row.endDate ?? "",
-              isPrimary: String(row.isPrimary),
+              isPrimary: true,
             })
           }
           onDelete={() => void assignments.remove(row.id)}
@@ -147,7 +147,7 @@ export function OfficeAssignmentsScreen() {
             required
             value={formState.form.staffId}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, staffId: e.target.value }))
+              formState.setForm((f) => ({...f, staffId: e.target.value}))
             }
             options={staff.items.map((s) => ({
               value: s.id,
@@ -159,7 +159,7 @@ export function OfficeAssignmentsScreen() {
             required
             value={formState.form.officeId}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, officeId: e.target.value }))
+              formState.setForm((f) => ({...f, officeId: e.target.value}))
             }
             options={offices.items.map((o) => ({
               value: o.id,
@@ -172,7 +172,7 @@ export function OfficeAssignmentsScreen() {
             required
             value={formState.form.startDate}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, startDate: e.target.value }))
+              formState.setForm((f) => ({...f, startDate: e.target.value}))
             }
           />
           <Input
@@ -180,7 +180,7 @@ export function OfficeAssignmentsScreen() {
             type="date"
             value={formState.form.endDate}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, endDate: e.target.value }))
+              formState.setForm((f) => ({...f, endDate: e.target.value}))
             }
           />
           <div className="sm:col-span-2">
@@ -189,11 +189,11 @@ export function OfficeAssignmentsScreen() {
               required
               value={formState.form.isPrimary}
               onChange={(e) =>
-                formState.setForm((f) => ({ ...f, isPrimary: e.target.value }))
+                formState.setForm((f) => ({...f, isPrimary: e.target.value}))
               }
               options={[
-                { value: "true", label: "Yes" },
-                { value: "false", label: "No" },
+                {value: "true", label: "Yes"},
+                {value: "false", label: "No"},
               ]}
             />
           </div>

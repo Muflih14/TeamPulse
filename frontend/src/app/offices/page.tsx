@@ -1,4 +1,4 @@
-import { OfficesScreen } from "@/screens";
+import {OfficesScreen} from "@/screens";
 
 export default function OfficesPage() {
   return <OfficesScreen />;

@@ -1,4 +1,4 @@
-import type { Staff } from "@/types";
+import type {Staff} from "@/types";
 
 export function staffFullName(staff: Pick<Staff, "firstName" | "lastName">) {
   return `${staff.firstName} ${staff.lastName}`;

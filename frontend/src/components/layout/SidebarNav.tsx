@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { NAV_ITEMS } from "@/constants";
+import {usePathname} from "next/navigation";
+import {NAV_ITEMS} from "@/constants";
 
 export function SidebarNav() {
   const pathname = usePathname();

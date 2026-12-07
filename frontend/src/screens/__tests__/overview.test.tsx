@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
-import { OverviewScreen } from "@/screens/overview";
-import { mockResource } from "@/test-utils/mock-hooks";
+import {render, screen} from "@testing-library/react";
+import {OverviewScreen} from "@/screens/overview";
+import {mockResource} from "@/test-utils/mock-hooks";
 
 jest.mock("next/link", () => {
   return function MockLink({
@@ -23,7 +23,7 @@ jest.mock("@/hooks", () => ({
   useResource: jest.fn(),
 }));
 
-import { useResource } from "@/hooks";
+import {useResource} from "@/hooks";
 
 const useResourceMock = useResource as jest.Mock;
 
@@ -36,17 +36,17 @@ describe("OverviewScreen", () => {
     render(<OverviewScreen />);
 
     expect(
-      screen.getByRole("heading", { name: "Staff overview" }),
+      screen.getByRole("heading", {name: "Staff overview"}),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /^Staff\b/i })).toHaveAttribute(
+    expect(screen.getByRole("link", {name: /^Staff\b/i})).toHaveAttribute(
       "href",
       "/staff",
     );
-    expect(screen.getByRole("link", { name: /^Offices\b/i })).toHaveAttribute(
+    expect(screen.getByRole("link", {name: /^Offices\b/i})).toHaveAttribute(
       "href",
       "/offices",
     );
-    expect(screen.getByRole("link", { name: /^Shifts\b/i })).toHaveAttribute(
+    expect(screen.getByRole("link", {name: /^Shifts\b/i})).toHaveAttribute(
       "href",
       "/shifts",
     );

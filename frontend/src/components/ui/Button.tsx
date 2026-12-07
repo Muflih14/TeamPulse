@@ -1,5 +1,5 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
-import { cn } from "@/utils/cn";
+import type {ButtonHTMLAttributes, ReactNode} from "react";
+import {cn} from "@/utils/cn";
 
 type Variant = "primary" | "secondary" | "danger" | "ghost";
 

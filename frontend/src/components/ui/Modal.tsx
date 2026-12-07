@@ -1,7 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { Button } from "@/components/ui/Button";
+import type {ReactNode} from "react";
+import {Button} from "@/components/ui/Button";
 
 interface ModalProps {
   open: boolean;
@@ -11,7 +11,7 @@ interface ModalProps {
   footer?: ReactNode;
 }
 
-export function Modal({ open, title, onClose, children, footer }: ModalProps) {
+export function Modal({open, title, onClose, children, footer}: ModalProps) {
   if (!open) return null;
 
   return (

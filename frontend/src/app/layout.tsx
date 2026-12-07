@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
-import { AppShell } from "@/components/layout/AppShell";
-import { AppProviders } from "@/providers/AppProviders";
-import { bodyFont, displayFont } from "@/theme";
+import type {Metadata} from "next";
+import {AppShell} from "@/components/layout/AppShell";
+import {AppProviders} from "@/providers/AppProviders";
+import {bodyFont, displayFont} from "@/theme";
 /* SCSS first (tokens + type defaults); Tailwind after so utilities can override */
 import "@/styles/globals.scss";
 import "@/styles/tailwind.css";
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "Operations dashboard for staff, shifts, and offices",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({children}: LayoutProps<"/">) {
   return (
     <html
       lang="en"

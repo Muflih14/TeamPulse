@@ -1,4 +1,4 @@
-import { ShiftAssignmentsScreen } from "@/screens";
+import {ShiftAssignmentsScreen} from "@/screens";
 
 export default function ShiftAssignmentsPage() {
   return <ShiftAssignmentsScreen />;

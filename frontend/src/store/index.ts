@@ -1,1 +1,1 @@
-export { apiClient } from "@/store/api-client";
+export {apiClient} from "@/store/api-client";

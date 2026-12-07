@@ -1,4 +1,4 @@
-import type { StaffStatus } from "@/types";
+import type {StaffStatus} from "@/types";
 
 const FROM_API: Record<string, StaffStatus> = {
   active: "active",

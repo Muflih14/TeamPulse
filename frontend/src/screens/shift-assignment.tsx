@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
-import { FormModalActions, ResourcePage, RowActions } from "@/components/crud";
+import {useMemo} from "react";
+import {FormModalActions, ResourcePage, RowActions} from "@/components/crud";
 import {
   DataTable,
   Input,
@@ -10,10 +10,10 @@ import {
   Textarea,
   type Column,
 } from "@/components/ui";
-import { API_PATHS } from "@/constants";
-import { useCrudForm, useResource } from "@/hooks";
-import type { Shift, ShiftAssignment, Staff } from "@/types";
-import { createLookup, staffFullName, todayIsoDate } from "@/utils";
+import {API_PATHS} from "@/constants";
+import {useCrudForm, useResource} from "@/hooks";
+import type {Shift, ShiftAssignment, Staff} from "@/types";
+import {createLookup, staffFullName, todayIsoDate} from "@/utils";
 
 type FormState = {
   staffId: string;
@@ -59,8 +59,8 @@ export function ShiftAssignmentsScreen() {
       header: "Shift",
       render: (row) => labels.shift(row.shiftId),
     },
-    { key: "date", header: "Date", render: (row) => row.date },
-    { key: "notes", header: "Notes", render: (row) => row.notes || "—" },
+    {key: "date", header: "Date", render: (row) => row.date},
+    {key: "notes", header: "Notes", render: (row) => row.notes || "—"},
     {
       key: "actions",
       header: "Actions",
@@ -128,7 +128,7 @@ export function ShiftAssignmentsScreen() {
             required
             value={formState.form.staffId}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, staffId: e.target.value }))
+              formState.setForm((f) => ({...f, staffId: e.target.value}))
             }
             options={staff.items.map((s) => ({
               value: s.id,
@@ -140,7 +140,7 @@ export function ShiftAssignmentsScreen() {
             required
             value={formState.form.shiftId}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, shiftId: e.target.value }))
+              formState.setForm((f) => ({...f, shiftId: e.target.value}))
             }
             options={shifts.items.map((s) => ({
               value: s.id,
@@ -153,14 +153,14 @@ export function ShiftAssignmentsScreen() {
             required
             value={formState.form.date}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, date: e.target.value }))
+              formState.setForm((f) => ({...f, date: e.target.value}))
             }
           />
           <Textarea
             label="Notes"
             value={formState.form.notes}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, notes: e.target.value }))
+              formState.setForm((f) => ({...f, notes: e.target.value}))
             }
           />
         </form>

@@ -1,8 +1,8 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { Button } from "@/components/ui/Button";
+import type {ReactNode} from "react";
+import {PageHeader} from "@/components/ui/PageHeader";
+import {Button} from "@/components/ui/Button";
 
 interface ResourcePageProps {
   title: string;

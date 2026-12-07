@@ -1,4 +1,4 @@
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import {Fraunces, Source_Sans_3} from "next/font/google";
 
 export const displayFont = Fraunces({
   variable: "--font-display",

@@ -7,7 +7,7 @@ import {
 describe("format utils", () => {
   it("builds a staff full name", () => {
     expect(
-      staffFullName({ firstName: "Ada", lastName: "Lovelace" }),
+      staffFullName({firstName: "Ada", lastName: "Lovelace"}),
     ).toBe("Ada Lovelace");
   });
 

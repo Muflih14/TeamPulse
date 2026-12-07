@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo } from "react";
-import { FormModalActions, ResourcePage, RowActions } from "@/components/crud";
+import {useMemo} from "react";
+import {FormModalActions, ResourcePage, RowActions} from "@/components/crud";
 import {
   DataTable,
   Input,
@@ -10,10 +10,10 @@ import {
   StatusBadge,
   type Column,
 } from "@/components/ui";
-import { API_PATHS, STAFF_STATUS_OPTIONS } from "@/constants";
-import { useCrudForm, useResource } from "@/hooks";
-import type { Office, Staff, StaffStatus } from "@/types";
-import { createLookup, staffFullName } from "@/utils";
+import {API_PATHS, STAFF_STATUS_OPTIONS} from "@/constants";
+import {useCrudForm, useResource} from "@/hooks";
+import type {Office, Staff, StaffStatus} from "@/types";
+import {createLookup, staffFullName} from "@/utils";
 
 type StaffForm = {
   firstName: string;
@@ -55,8 +55,8 @@ export function StaffScreen() {
       header: "Name",
       render: (row) => staffFullName(row),
     },
-    { key: "email", header: "Email", render: (row) => row.email },
-    { key: "role", header: "Role", render: (row) => row.role },
+    {key: "email", header: "Email", render: (row) => row.email},
+    {key: "role", header: "Role", render: (row) => row.role},
     {
       key: "status",
       header: "Status",
@@ -140,7 +140,7 @@ export function StaffScreen() {
             required
             value={formState.form.firstName}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, firstName: e.target.value }))
+              formState.setForm((f) => ({...f, firstName: e.target.value}))
             }
           />
           <Input
@@ -149,7 +149,7 @@ export function StaffScreen() {
             required
             value={formState.form.lastName}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, lastName: e.target.value }))
+              formState.setForm((f) => ({...f, lastName: e.target.value}))
             }
           />
           <Input
@@ -159,7 +159,7 @@ export function StaffScreen() {
             required
             value={formState.form.email}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, email: e.target.value }))
+              formState.setForm((f) => ({...f, email: e.target.value}))
             }
           />
           <Input
@@ -168,7 +168,7 @@ export function StaffScreen() {
             required
             value={formState.form.phone}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, phone: e.target.value }))
+              formState.setForm((f) => ({...f, phone: e.target.value}))
             }
           />
           <Input
@@ -177,7 +177,7 @@ export function StaffScreen() {
             required
             value={formState.form.role}
             onChange={(e) =>
-              formState.setForm((f) => ({ ...f, role: e.target.value }))
+              formState.setForm((f) => ({...f, role: e.target.value}))
             }
           />
           <Select
@@ -200,7 +200,7 @@ export function StaffScreen() {
               value={formState.form.officeId}
               placeholder="Unassigned"
               onChange={(e) =>
-                formState.setForm((f) => ({ ...f, officeId: e.target.value }))
+                formState.setForm((f) => ({...f, officeId: e.target.value}))
               }
               options={offices.items.map((office) => ({
                 value: office.id,
