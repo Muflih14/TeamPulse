@@ -1,11 +1,18 @@
 /** Client-side data access. Keep auth headers / base URL changes here. */
 
+import { API_PATHS } from "@/constants/api";
+import { mapStaffBodyToApi, mapStaffFromApi } from "@/utils/staff-status";
+
 interface ErrorPayload {
   error?: unknown;
 }
 
 function isErrorPayload(value: unknown): value is ErrorPayload {
   return typeof value === "object" && value !== null;
+}
+
+function isStaffPath(path: string) {
+  return path === API_PATHS.staff || path.startsWith(`${API_PATHS.staff}/`);
 }
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
@@ -30,17 +37,26 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 export const apiClient = {
-  list<T>(path: string, signal?: AbortSignal) {
-    return request<T[]>(path, { signal });
+  async list<T>(path: string, signal?: AbortSignal) {
+    const data = await request<T[]>(path, { signal });
+    if (!isStaffPath(path)) return data;
+    return data.map((item) => mapStaffFromApi(item));
   },
-  create<T>(path: string, body: unknown) {
-    return request<T>(path, { method: "POST", body: JSON.stringify(body) });
-  },
-  update<T>(path: string, id: string, body: unknown) {
-    return request<T>(`${path}/${id}`, {
-      method: "PUT",
-      body: JSON.stringify(body),
+  async create<T>(path: string, body: unknown) {
+    const payload = isStaffPath(path) ? mapStaffBodyToApi(body) : body;
+    const created = await request<T>(path, {
+      method: "POST",
+      body: JSON.stringify(payload),
     });
+    return isStaffPath(path) ? mapStaffFromApi(created) : created;
+  },
+  async update<T>(path: string, id: string, body: unknown) {
+    const payload = isStaffPath(path) ? mapStaffBodyToApi(body) : body;
+    const updated = await request<T>(`${path}/${id}`, {
+      method: "PUT",
+      body: JSON.stringify(payload),
+    });
+    return isStaffPath(path) ? mapStaffFromApi(updated) : updated;
   },
   remove(path: string, id: string) {
     return request<{ ok: boolean }>(`${path}/${id}`, { method: "DELETE" });

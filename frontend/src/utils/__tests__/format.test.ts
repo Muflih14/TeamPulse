@@ -11,8 +11,8 @@ describe("format utils", () => {
     ).toBe("Ada Lovelace");
   });
 
-  it("formats and title-cases status labels", () => {
-    expect(formatStatus("on_leave")).toBe("on leave");
-    expect(titleCaseStatus("on_leave")).toBe("On leave");
+  it("formats and title-cases camelCase status labels", () => {
+    expect(formatStatus("onLeave")).toBe("on leave");
+    expect(titleCaseStatus("onLeave")).toBe("On leave");
   });
 });

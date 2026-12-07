@@ -4,7 +4,7 @@ import { formatStatus } from "@/utils/format";
 const tones: Record<string, string> = {
   active: "bg-emerald-50 text-emerald-800",
   inactive: "bg-slate-100 text-slate-700",
-  on_leave: "bg-amber-50 text-amber-800",
+  onLeave: "bg-amber-50 text-amber-800",
 };
 
 export function StatusBadge({ status }: { status: string }) {
